@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickRide - Vehicle Rental Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <h1>QuickRide Vehicle Rentals</h1>
+    <nav>
+      <button onclick="showSection('home')">Vehicles</button>
+      <button onclick="showSection('bookings')">My Bookings</button>
+      <button onclick="showSection('admin')">Admin Panel</button>
+      <button onclick="showSection('login')" id="authBtn">Login / Register</button>
+    </nav>
+    <p id="userStatus">Not logged in</p>
+  </header>
+
+  <main>
+    <!-- 1. BROWSE VEHICLES SECTION -->
+    <section id="home" class="page-section">
+      <h2>Available Vehicles</h2>
+
+      <!-- Search & Filter -->
+      <div class="filter-box">
+        <input type="text" id="searchInput" placeholder="Search vehicle..." onkeyup="displayVehicles()">
+        <select id="typeFilter" onchange="displayVehicles()">
+          <option value="All">All Types</option>
+          <option value="Car">Car</option>
+          <option value="Bike">Bike</option>
+          <option value="Scooter">Scooter</option>
+        </select>
+      </div>
+
+      <!-- Vehicle Cards Container -->
+      <div id="vehicleList" class="vehicle-grid"></div>
+
+      <!-- Simple Booking Form -->
+      <div id="bookingBox" class="form-box" style="display: none;">
+        <h3>Book Vehicle</h3>
+        <form onsubmit="confirmBooking(event)">
+          <p>Selected Vehicle: <strong id="selectedVehicleName"></strong></p>
+          <input type="hidden" id="selectedVehicleId">
+
+          <label>Pickup Date:</label>
+          <input type="date" id="pickupDate" required onchange="calculatePrice()">
+
+          <label>Return Date:</label>
+          <input type="date" id="returnDate" required onchange="calculatePrice()">
+
+          <label>Payment Mode:</label>
+          <select id="paymentMode">
+            <option value="UPI">UPI</option>
+            <option value="Card">Debit / Credit Card</option>
+            <option value="Cash">Cash at Pickup</option>
+          </select>
+
+          <p>Total Price: <strong>₹<span id="totalPrice">0</span></strong></p>
+
+          <button type="submit">Confirm Booking</button>
+          <button type="button" class="cancel-btn" onclick="closeBookingBox()">Cancel</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. MY BOOKINGS SECTION -->
+    <section id="bookings" class="page-section" style="display: none;">
+      <h2>Booking History &amp; Status</h2>
+      <div id="bookingList"></div>
+    </section>
+
+    <!-- 3. ADMIN PANEL SECTION -->
+    <section id="admin" class="page-section" style="display: none;">
+      <h2>Admin / Provider Dashboard</h2>
+
+      <!-- Add New Vehicle Form -->
+      <div class="form-box">
+        <h3>Add New Vehicle</h3>
+        <form onsubmit="addNewVehicle(event)">
+          <input type="text" id="newName" placeholder="Vehicle Name (e.g. Honda City)" required>
+          <select id="newType">
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+            <option value="Scooter">Scooter</option>
+          </select>
+          <input type="number" id="newPrice" placeholder="Price per Day (₹)" required>
+          <input type="text" id="newFuel" placeholder="Fuel Type (Petrol/Diesel/EV)" required>
+          <button type="submit">Add Vehicle</button>
+        </form>
+      </div>
+
+      <!-- Manage Fleet Table -->
+      <h3>Manage Fleet &amp; Maintenance</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Vehicle</th>
+            <th>Type</th>
+            <th>Price/Day</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="adminVehicleTable"></tbody>
+      </table>
+    </section>
+
+    <!-- 4. LOGIN / REGISTER SECTION -->
+    <section id="login" class="page-section" style="display: none;">
+      <h2>Login / Register</h2>
+      <div class="form-box">
+        <form onsubmit="handleLogin(event)">
+          <label>Full Name:</label>
+          <input type="text" id="userName" placeholder="Enter your name" required>
+
+          <label>Email:</label>
+          <input type="email" id="userEmail" placeholder="Enter your email" required>
+
+          <label>Select Role:</label>
+          <select id="userRole">
+            <option value="Customer">Customer</option>
+            <option value="Admin">Admin / Provider</option>
+          </select>
+
+          <button type="submit">Continue</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 QuickRide Vehicle Rental Platform</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
